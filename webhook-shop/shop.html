@@ -1,0 +1,52 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заказ №1042 · Учебный магазин</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f3ec;color:#162120;font:clamp(16px,3.15vw,30px)/1.28 system-ui,sans-serif;letter-spacing:-.03em;margin:0 auto;padding:1.55em;max-width:980px}
+header,.row,.count,.log{display:flex;align-items:center;justify-content:space-between;gap:.45em}
+header{border-bottom:1px solid #9fa8a0;padding-bottom:1em;font-size:.88em}
+header b{font-weight:550;display:flex;align-items:center;gap:.5em}
+header small{color:#555f5d}
+h1{font-size:2.08em;letter-spacing:-.062em;font-weight:630;margin:.6em 0 .45em}
+#status{font-size:1.45em;font-weight:630;letter-spacing:-.05em}
+#tracking{padding:1em 1.15em;background:#e6e3d8;transition:background .3s}
+#tracking[data-step="1"]{background:#b4eff3}#tracking[data-step="2"]{background:#c9efcc}
+progress{width:100%;height:.3em;appearance:none;margin:1.5em 0 .33em;display:block}
+progress::-webkit-progress-bar{background:#0002}progress::-webkit-progress-value{background:#1c4547;transition:width .5s}
+.row{font-size:.76em}.count{margin-top:.7em;padding:.6em 0;border-bottom:1px solid #aeb8af}
+#qty{font-size:1.55em;font-weight:620;font-variant-numeric:tabular-nums}
+h2{font-size:1.08em;font-weight:620;letter-spacing:-.04em;margin:1.15em 0 .4em}
+.log{font-size:.86em;border-top:1px solid #c9cfc5;padding:.74em .1em;justify-content:start}
+.log span{margin-left:auto}code{font:500 .94em ui-monospace,Menlo,monospace;letter-spacing:-.03em}
+.log b{color:#006857}.log b.bad{color:#ba3e15}.log:first-child{background:#ffffff87}
+#empty{color:#606a66;font-size:.94em;margin-top:1em}svg{width:1.44em;height:1.44em;stroke:currentColor;fill:none;stroke-width:1.6}
+@media(max-width:550px){body{padding:1em}.log{font-size:.8em}header small{font-size:.8em}}
+</style>
+<header><b><svg viewBox="0 0 24 24"><path d="M2 7 12 2l10 5v10l-10 5-10-5z M2 7l10 5 10-5M12 12v10M7 4.5l10 5v4"/></svg>Учебный магазин</b><small id="live">Подключение…</small></header>
+<h1>Заказ №1042</h1>
+<section id="tracking"><div id="status">…</div><progress max="3" value="0"></progress><div class="row"><span>К отправке</span><span>В пути</span><span>Доставлен</span></div></section>
+<div class="count">Извещений в очереди <b id="qty">—</b></div>
+<h2>Журнал запросов</h2><div id="log"></div><div id="empty">Ждём POST на <code>/hooks</code></div>
+<script>
+const $=q=>document.querySelector(q);
+let last;
+async function sync(){
+ try{
+  const s=await (await fetch('/state',{cache:'no-store'})).json();
+  $('#live').textContent='● На связи';
+  const n=s.outbox.length;
+  if(last===JSON.stringify(s))return;
+  last=JSON.stringify(s);
+  $('#status').textContent=['К отправке','В пути','Доставлен'][n];
+  $('#tracking').dataset.step=n;$('progress').value=n+1;$('#qty').textContent=n;
+  $('#empty').hidden=!!s.attempts.length;$('#log').replaceChildren();
+  for(const [path,code,res,id] of s.attempts){
+   const el=document.createElement('div');el.className='log';
+   for(const [tag,text] of [['b',code],['code',path],['code',id],['span',({not_found:'Нет пути',queued:'В очереди',duplicate:'Повтор',pickup_required:'Нет передачи'})[res]]]){
+    let a=document.createElement(tag);a.textContent=text;if(code!==200)a.className='bad';el.append(a)
+   }
+   $('#log').append(el)
+  }
+ }catch{$('#live').textContent='Нет связи'}
+ finally{setTimeout(sync,450)}
+}sync();
+</script></html>
