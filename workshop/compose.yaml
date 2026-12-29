@@ -1,0 +1,19 @@
+name: workshop-xt-demo
+services:
+  web:
+    image: caddy:2-alpine
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./public:/srv:ro
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - api
+  api:
+    image: python:3.13-alpine
+    environment: {DEMO_BIND: "0.0.0.0"}
+    command: ["python", "-B", "/app/api.py"]
+    read_only: true
+    user: "65534:65534"
+    volumes:
+      - ./api.py:/app/api.py:ro
