@@ -1,0 +1,45 @@
+{
+    admin off
+}
+
+:8282 {
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy no-referrer
+        X-Frame-Options DENY
+        Content-Security-Policy "default-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+        Cache-Control no-store
+    }
+
+    @form {
+        method GET HEAD
+        path / /index.html /style.css /app.js
+    }
+    handle @form {
+        root * /srv
+        file_server
+    }
+
+    @incoming {
+        method POST
+        path /api/requests
+        header_regexp Content-Type (?i)^application/json(;.*)?$
+    }
+    handle @incoming {
+        request_body {
+            max_size 1KB
+        }
+        rewrite * /webhook/workshop-request?
+        reverse_proxy n8n:5678 {
+            header_up -*
+            header_up Host 127.0.0.1:15678
+            header_up Content-Type application/json
+            header_down -Set-Cookie
+            header_down -Access-Control-Allow-Origin
+        }
+    }
+
+    handle {
+        respond 404
+    }
+}

@@ -1,0 +1,216 @@
+{
+  "name": "Заявки в мастерскую",
+  "nodes": [
+    {
+      "id": "0b778f63-92a3-4606-ab3c-26e79c4ace2d",
+      "name": "Заявка с сайта",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        180
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "workshop-request",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "76ebbce1-d95e-4b4a-9f6e-9db401e2d605"
+    },
+    {
+      "id": "ff3bb7d8-041c-4c18-b60e-9c5c640d499e",
+      "name": "Проверить поля",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        260,
+        180
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "0c77f753-39e4-4f25-bb05-011ed8a0c3b3",
+              "leftValue": "={{ typeof $json.body?.code === 'string' && $json.body.code.length === 6 && /^MK-[5-9][0-9]{2}$/.test($json.body.code) && $json.body.code !== 'MK-500' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "87359437-20fe-42cc-b03d-dccff496b8ab",
+              "leftValue": "={{ ['12:00', '15:00', '18:00'].includes($json.body?.slot) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "47044b6f-86ae-4784-92a5-5d7b995b8872",
+              "leftValue": "={{ Number.isInteger($json.body?.seats) && $json.body.seats >= 1 && $json.body.seats <= 4 && Object.keys($json.body).length === 3 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "c95ccf25-e6f7-4d3e-9d79-9718645fd83b",
+      "name": "Сохранить заявку",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        530,
+        50
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "workshop_requests"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "code": "={{ $json.body.code }}",
+            "slot": "={{ $json.body.slot }}",
+            "seats": "={{ $json.body.seats }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "code",
+              "displayName": "code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "slot",
+              "displayName": "slot",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "seats",
+              "displayName": "seats",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b1d7109d-b870-48b5-aa0c-5af7a39bfb0f",
+      "name": "Подтвердить приём",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        810,
+        50
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, code: $json.code } }}",
+        "options": {
+          "responseCode": 201
+        }
+      }
+    },
+    {
+      "id": "29d8313a-617c-4024-a5ac-b166e563266f",
+      "name": "Ошибка в заявке",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        530,
+        330
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"ok\":false,\"error\":\"invalid_request\"}",
+        "options": {
+          "responseCode": 422
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Заявка с сайта": {
+      "main": [
+        [
+          {
+            "node": "Проверить поля",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Проверить поля": {
+      "main": [
+        [
+          {
+            "node": "Сохранить заявку",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ошибка в заявке",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Сохранить заявку": {
+      "main": [
+        [
+          {
+            "node": "Подтвердить приём",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

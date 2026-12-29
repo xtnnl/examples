@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Роспись керамики · Терра</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <span class="brand">
+        <svg viewBox="0 0 42 36" width="36" height="32" aria-hidden="true">
+          <circle cx="21" cy="12" r="10" fill="#c85a30"/>
+          <path fill="currentColor" d="M1 15h40a21 21 0 0 1-40 0M12 32h18v3H12z"/>
+          <path d="M4 20h34" fill="none" stroke="#fff9ee" stroke-width="1.5"/>
+        </svg>
+        Терра
+      </span>
+      <span class="caption">Мастерская керамики</span>
+    </header>
+    <main>
+      <div class="hero">
+        <div>
+          <p class="caption">Мастер-класс</p>
+          <h1>Роспись<br>керамики</h1>
+          <p class="intro">Расписываем чашки вручную</p>
+        </div>
+        <svg class="art" viewBox="0 0 310 201" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none">
+          <defs>
+            <linearGradient id="stone" x2="1" y2=".15">
+              <stop stop-color="#b5916a"/><stop offset=".25" stop-color="#ffebc6"/>
+              <stop offset=".59" stop-color="#fff5dc"/><stop offset="1" stop-color="#dbb78a"/>
+            </linearGradient>
+            <linearGradient id="glaze" x2=".95" y2=".3">
+              <stop stop-color="#c16436"/><stop offset=".44" stop-color="#a14022"/><stop offset="1" stop-color="#7f2e12"/>
+            </linearGradient>
+            <pattern id="dots" width="21" height="19" patternUnits="userSpaceOnUse">
+              <path d="M3 9h1m11 1h.3M7 16h.8M18 4h.3" stroke="#58260f" stroke-linecap="round"/>
+            </pattern>
+            <path id="cup" d="M65 70q77 15 153 0l-3 62c-1 32-27 44-72 44s-72-12-74-44z"/>
+            <g id="bloom" fill="#304e73">
+              <path d="M0-6Q-10-24 0-22Q10-24 0-6M5-3Q21-17 19-8Q21-1 5-3M5 4Q23 3 19 10Q18 19 5 4M0 6Q10 24 0 22Q-10 24 0 6M-5 4Q-18 19-19 10Q-23 3-5 4M-5-3Q-21-1-19-8Q-21-17-5-3"/>
+              <circle r="4" fill="#bb4b23"/>
+            </g>
+          </defs>
+          <circle cx="136" cy="99" r="94" fill="#f3cb93"/>
+          <ellipse cx="153" cy="180" rx="136" ry="12" fill="#a96c40" opacity=".14"/>
+          <ellipse cx="143" cy="166" rx="111" ry="20" fill="url(#glaze)"/>
+          <ellipse cx="143" cy="162" rx="111" ry="18" fill="#d97240"/>
+          <ellipse cx="143" cy="162" rx="97" ry="12" fill="#8a371d"/>
+          <path d="M206 89c85-54 93 66 3 57" stroke="#b4855b" stroke-width="20"/>
+          <path d="M206 86c85-54 93 66 3 57" stroke="#f6deb1" stroke-width="14"/>
+          <use href="#cup" fill="url(#stone)"/>
+          <use href="#cup" fill="url(#dots)" opacity=".25"/>
+          <ellipse cx="141.5" cy="70" rx="76.5" ry="10" fill="#a7724c" stroke="#ffedc8" stroke-width="4"/>
+          <path d="M68 81q77 18 148 0M72 140q65 24 140 0" stroke="#324c70" stroke-width="3"/>
+          <use href="#bloom" transform="translate(142 121) scale(1.05)"/>
+          <use href="#bloom" transform="translate(94 114) skewY(10) scale(.74 .99)"/>
+          <use href="#bloom" transform="translate(192 114) skewY(-10) scale(.74 .99)"/>
+          <path d="M116 112v12m51-12v12" stroke="#be572e" stroke-width="4" stroke-linecap="round"/>
+          <g transform="translate(209 18) rotate(72)">
+            <path d="M-3 61v-88q3-16 6 0v88" fill="#46543b"/>
+            <path d="M-3 53h6v19h-6z" fill="#b48648"/>
+            <path d="M-3 72h6Q7 82 0 93Q-7 82-3 72" fill="#304e73"/>
+          </g>
+          <path d="M41 51v24M29 63h24M251 29v23m-11-12h22" stroke="#b65027" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <form id="request" autocomplete="off">
+        <div class="ticket">Номер заявки <strong id="code">MK-501</strong></div>
+        <div class="fields">
+          <fieldset id="times">
+            <legend>Время занятия</legend>
+            <div class="choices">
+              <label><input required type="radio" name="slot" value="12:00"><span>12:00</span></label>
+              <label><input required type="radio" name="slot" value="15:00"><span>15:00</span></label>
+              <label><input required type="radio" name="slot" value="18:00"><span>18:00</span></label>
+            </div>
+          </fieldset>
+          <fieldset id="quantity">
+            <legend>Число мест</legend>
+            <div class="stepper">
+              <button id="minus" type="button" aria-label="Уменьшить число мест" disabled>−</button>
+              <output id="seats" aria-label="Число мест">1</output>
+              <button id="plus" type="button" aria-label="Увеличить число мест">+</button>
+            </div>
+          </fieldset>
+        </div>
+        <p id="error" role="alert" hidden></p>
+        <button id="send" class="action" disabled>Отправить заявку</button>
+      </form>
+      <section id="received" aria-labelledby="result" hidden>
+        <div class="ticket">Номер заявки <strong id="confirmed"></strong></div>
+        <div class="success" role="status">
+          <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+            <circle cx="18" cy="18" r="17" fill="currentColor"/>
+            <path d="M10 18l5 5 11-11" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <h2 tabindex="-1" id="result">Заявка принята</h2>
+            <p id="summary"></p>
+          </div>
+        </div>
+        <button type="button" class="action" id="again">Ещё одна заявка</button>
+      </section>
+      <noscript>Для отправки заявки включите JavaScript в браузере.</noscript>
+    </main>
+    <footer>Учебная форма · Места не бронируются</footer>
+  </div>
+</body>
+</html>

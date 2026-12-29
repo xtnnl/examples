@@ -1,0 +1,36 @@
+name: xt-workshop-n8n
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:3.6.8
+    ports:
+      - "127.0.0.1:15678:5678"
+    environment:
+      N8N_HOST: "127.0.0.1"
+      N8N_PROTOCOL: "http"
+      N8N_EDITOR_BASE_URL: "http://127.0.0.1:15678/"
+      WEBHOOK_URL: "http://127.0.0.1:15678/"
+      N8N_SECURE_COOKIE: "false"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      N8N_TEMPLATES_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      N8N_COMMUNITY_PACKAGES_ENABLED: "false"
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+      EXECUTIONS_DATA_SAVE_ON_SUCCESS: "all"
+      EXECUTIONS_DATA_PRUNE: "true"
+      EXECUTIONS_DATA_MAX_AGE: "24"
+      TZ: "Europe/Moscow"
+      GENERIC_TIMEZONE: "Europe/Moscow"
+    volumes:
+      - n8n_data:/home/node/.n8n
+  web:
+    image: caddy:2-alpine
+    ports:
+      - "127.0.0.1:8282:8282"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./public:/srv:ro
+    depends_on:
+      - n8n
+volumes:
+  n8n_data:
