@@ -1,0 +1,6 @@
+{
+  "id": "pay-1042", "status": "succeeded", "paid": true, "test": true,
+  "recipient": {"account_id": "lab"}, "metadata": {"order_id": "1042"},
+  "amount": {"value": "490.00", "currency": "RUB"},
+  "refunded_amount": {"value": "0.00", "currency": "RUB"}
+}
