@@ -4,7 +4,7 @@
 
 В примере два отдельных порта. Оператор меняет статусы на кассе. Табло может только показывать текущие номера. Никаких имён, телефонов, платежей и учётных записей посетителей.
 
-[Видео и пошаговый разбор от команды xTunnel](https://xtunnel.ru/blog/socket-io-reconnect)
+[Видео и пошаговый разбор от команды xTunnel](https://xtunnel.ru/blog/socket-io-reconnect?utm_source=github&utm_medium=referral&utm_campaign=external_01&utm_content=socket05)
 
 ## Запустите пример
 

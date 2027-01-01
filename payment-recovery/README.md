@@ -38,7 +38,7 @@ unset BASE
 - lab.sqlite — создаётся при запуске. Содержит только маркеры и доступ для одного заказа.
 - inspect_payment.py — необязательная отдельная сверка существующего тестового платежа через HTTPS GET к api.yookassa.ru. Вводите только тестовые данные при запросе в личном терминале. Нужны привязка metadata.order_id и сумма в RUB. При отсутствии данных о возврате проверьте отдельно. Реальный тестовый магазин в лабораторном прогоне не использовался.
 
-[Уведомления ЮKassa](https://yookassa.ru/developers/using-api/webhooks) · [Установка xTunnel](https://xtunnel.ru/download)
+[Уведомления ЮKassa](https://yookassa.ru/developers/using-api/webhooks) · [Установка xTunnel](https://xtunnel.ru/download?utm_source=github&utm_medium=referral&utm_campaign=external_01&utm_content=hooks03)
 
 ## Проверьте два сбоя
 
@@ -47,4 +47,4 @@ unset BASE
 
 Вспомогательный файл с ответом платёжной системы нужен только для опыта. Не используйте его в качестве подтверждения оплаты в настоящем магазине. В рабочей системе запросите платёж по сохранённому ID на стороне сервера и сопоставьте получателя, режим, заказ, сумму, валюту, статус и возвраты. Уникальность строки в таблице не защищает от повторного вызова внешнего сервиса выдачи.
 
-[Как проверить маршрут вебхука ЮKassa на localhost](https://xtunnel.ru/blog/yookassa-notifications)
+[Как проверить маршрут вебхука ЮKassa на localhost](https://xtunnel.ru/blog/yookassa-notifications?utm_source=github&utm_medium=referral&utm_campaign=external_01&utm_content=hooks03)
