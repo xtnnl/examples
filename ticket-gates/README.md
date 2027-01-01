@@ -4,7 +4,7 @@
 
 [Условие в SQLite](gates.js) · [Код сканера](scanner.js) · [Тест двух входов](test.js) · [Билет 41](tickets/41.png) · [Билет 42](tickets/42.png)
 
-[Пошаговая инструкция с кадрами](https://xtunnel.ru/blog/qr-ticket-two-gates?utm_source=github&utm_medium=referral&utm_campaign=external_01&utm_content=qr06) · [YouTube](https://youtu.be/ou_O_TMGhLs) · [VK Видео](https://vkvideo.ru/video-226842394_456239022)
+[Пошаговая инструкция с кадрами](https://xtunnel.ru/blog/qr-ticket-two-gates?utm_source=github&utm_medium=referral&utm_campaign=external_01&utm_content=qr06) · [YouTube](https://youtu.be/ou_O_TMGhLs) · [RUTUBE](https://rutube.ru/video/090f7b131812ad3156bfe92bb740d383/) · [VK Видео](https://vkvideo.ru/video-226842394_456239022)
 
 ## Проверка без телефона
 
