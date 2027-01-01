@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Табло заказов · xTunnel</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/socket.io/socket.io.min.js"></script>
+  <script defer src="/board.js"></script>
+</head>
+<body class="board" data-state="sync">
+  <main>
+    <header>
+      <span class="brand"><span aria-hidden="true">×</span>xTunnel</span>
+      <span id="connection" class="signal" role="status">Подключение</span>
+    </header>
+    <div class="label">Табло заказов</div>
+    <section id="active" aria-live="polite" hidden>
+      <h1>Можно забирать</h1>
+      <ul id="ready" aria-label="Готовые заказы"></ul>
+      <p class="empty" id="empty">Готовых заказов пока нет</p>
+      <div class="preparing">
+        <h2>Готовится</h2>
+        <ul id="preparing" aria-label="Заказы в работе"></ul>
+      </div>
+    </section>
+    <section id="paused">
+      <h1 id="notice">Сверяем заказы</h1>
+      <div class="waiting">
+        <svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M37 18H26v-11m0 11 8-8m-23 20h11v11m0-11-8 8"/>
+          <path d="M40 23a16 16 0 0 1-13 17M8 25A16 16 0 0 1 21 8"/>
+        </svg>
+        <p id="reason">Ждём список от кассы</p>
+      </div>
+    </section>
+    <footer><span id="transport">Подключаемся</span><span id="revision"></span></footer>
+  </main>
+</body>
+</html>

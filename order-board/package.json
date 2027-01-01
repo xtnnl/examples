@@ -1,0 +1,16 @@
+{
+  "name": "xtunnel-order-board",
+  "version": "1.0.0",
+  "description": "Учебное табло заказов на Socket.IO",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "socket.io": "4.8.4"
+  }
+}
