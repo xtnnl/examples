@@ -1,14 +1,21 @@
-# Табло заказов на Socket.IO
+# Как восстановить табло заказов после обрыва связи в Socket.IO
 
 А17 готов. На табло пропадает связь. Кассир успевает приготовить А18, пока экран отключён. Верните связь и проверьте, появятся ли оба номера без перезагрузки страницы и без повторного нажатия кнопок на кассе.
 
+[Сервер](server.js) · [Получение списка на табло](board.js) · [Действия кассира](cashier.js)
+
+[Пошаговая инструкция с кадрами](https://xtunnel.ru/blog/socket-io-reconnect?utm_source=github&utm_medium=referral&utm_campaign=external_01&utm_content=socket05) · [YouTube](https://youtu.be/iNUkE6hntB0) · [RUTUBE](https://rutube.ru/video/e87afd382e0dd110d4f4fdc128e76eb6/) · [VK Видео](https://vkvideo.ru/video-226842394_456239021)
+
+[xTunnel](https://xtunnel.ru/?utm_source=github&utm_medium=referral&utm_campaign=external_01&utm_content=socket05) даёт локальному сайту публичный HTTPS-адрес. С телефона по этой ссылке можно проверить, как табло восстановит соединение через мобильную сеть. Касса остаётся на компьютере.
+
+[Как получить файлы](../README.md#local) · Рабочая папка `order-board/`
+
 В примере два отдельных порта. Оператор меняет статусы на кассе. Табло может только показывать текущие номера. Никаких имён, телефонов, платежей и учётных записей посетителей.
 
-[Видео и пошаговый разбор от команды xTunnel](https://xtunnel.ru/blog/socket-io-reconnect?utm_source=github&utm_medium=referral&utm_campaign=external_01&utm_content=socket05)
 
 ## Запустите пример
 
-Нужны Node.js 20 или новее и npm. Если вы клонировали репозиторий, перейдите в каталог `order-board`. Запустите команды по очереди.
+Нужны Node.js 20 или новее и npm. Перейдите в каталог `order-board`. Запустите команды по очереди.
 
 ```sh
 npm ci

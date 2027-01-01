@@ -1,10 +1,19 @@
-# Мастерская «Терра» · одна ссылка для сайта и API
+# Сайт и API по одной ссылке. Бронирование на Python за Caddy
+
+В двух вкладках попробуйте записаться на 15:00. Первая запись получит номер MK-1500, вторая — ответ 409. В журнале сервера видно, кто успел занять место.
+
+[Форма](public/app.js) · [Маршрут к API](Caddyfile.local) · [Обработка записи](api.py) · [Проверка одновременных запросов](test_api.py)
+
+[Пошаговая инструкция с кадрами](https://xtunnel.ru/blog/spa-api-one-url?utm_source=github&utm_medium=referral&utm_campaign=external_01&utm_content=workshop) · [YouTube](https://youtu.be/XvTrkrZTR5g) · [RUTUBE](https://rutube.ru/video/bff0dcfc70d6f5e92f358adf08ef36f8/) · [VK Видео](https://vkvideo.ru/video-226842394_456239019)
+
+[xTunnel](https://xtunnel.ru/?utm_source=github&utm_medium=referral&utm_campaign=external_01&utm_content=workshop) открывает локальный сайт по публичной HTTPS-ссылке. В этом примере один туннель ведёт к Caddy, поэтому форма на телефоне обращается к тому же API, что и на компьютере.
+
+[Как получить файлы](../README.md#local) · Рабочая папка `workshop/`
 
 Демонстрационная форма. Имена, телефон и платёжные данные не нужны. Время хранится в памяти одного процесса. После перезапуска API все три места снова свободны. Код MK-1500 нужен для сверки на экране и в журнале, он не даёт прав доступа.
 
 В форме используется путь `/api/slots`. Caddy отдаёт страницу из каталога `public` и передаёт запросы к `/api/` в Python. Благодаря этому на телефоне браузер загружает расписание с того же адреса, с которого открыл форму.
 
-[Как подключить к одной ссылке свой фронтенд и API](https://xtunnel.ru/blog/spa-api-one-url?utm_source=github&utm_medium=referral&utm_campaign=external_01&utm_content=workshop)
 
 ## Повторить видеопример
 

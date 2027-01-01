@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Вход в киноклуб · учебный сканер</title>
+<link rel="stylesheet" href="/style.css">
+<main>
+  <header><span>Городской киноклуб</span> <small>Демо</small></header>
+  <section id="screen" aria-live="polite">
+    <p id="number">Вход по билету</p>
+    <h1 id="decision">Покажите QR-код</h1>
+    <p id="detail">Поднесите билет к камере или выберите картинку из папки tickets</p>
+  </section>
+  <video id="camera" autoplay muted playsinline hidden></video>
+  <button id="scan">Сканировать</button>
+  <button id="choose">Выбрать PNG</button>
+  <input id="file" type="file" accept="image/png" hidden>
+  <footer>Используйте только учебные билеты</footer>
+</main>
+<script src="/jsQR.js"></script>
+<script src="/scanner.js"></script>
+</html>

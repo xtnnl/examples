@@ -1,14 +1,20 @@
-# Заявки с сайта в локальном n8n
+# Вебхук n8n вернул 404 после теста. Как принять две заявки с сайта
 
 Студия принимает заявки на занятие по керамике. Вы закроете редактор и отправите две заявки подряд. Успех можно проверить по номерам и времени в таблице n8n. Подтверждение на сайте появляется только после записи строки. Места в расписании пример не бронирует.
 
-[Видео и пошаговый разбор ошибки 404 после успешного теста вебхука](https://xtunnel.ru/blog/n8n-webhook-local?utm_source=github&utm_medium=referral&utm_campaign=external_01&utm_content=n8n04)
+[Сценарий n8n для импорта](workshop-request.json) · [Код формы](public/app.js) · [Прокси](Caddyfile) · [Docker Compose](compose.yaml)
+
+[Пошаговая инструкция с кадрами](https://xtunnel.ru/blog/n8n-webhook-local?utm_source=github&utm_medium=referral&utm_campaign=external_01&utm_content=n8n04) · [YouTube](https://youtu.be/6rzM15cxm_A) · [RUTUBE](https://rutube.ru/video/dcdb549eb3e6aa3a84ecf7a6d6b428c6/) · [VK Видео](https://vkvideo.ru/video-226842394_456239020)
+
+[xTunnel](https://xtunnel.ru/?utm_source=github&utm_medium=referral&utm_campaign=external_01&utm_content=n8n04) даёт публичную HTTPS-ссылку на локальный порт. Откройте через него форму на порту 8282. Редактор n8n на порту 15678 останется на компьютере.
+
+[Как получить файлы](../README.md#local) · Рабочая папка `n8n-workshop/`
 
 В каталоге есть форма, Caddy, настройки Docker Compose и сценарий для импорта в n8n. Понадобятся Docker с Compose v2 и свободные порты 8282 и 15678. Для показа с другого устройства через интернет дополнительно нужен установленный и активированный клиент xTunnel. Начните на компьютере с тестовыми данными.
 
 ## 1. Запустите стенд
 
-Клонируйте этот репозиторий или распакуйте архив с примером. Откройте терминал в каталоге `n8n-workshop`, рядом с `compose.yaml`.
+Откройте терминал в каталоге `n8n-workshop`, рядом с `compose.yaml`.
 
 ```sh
 docker compose up -d

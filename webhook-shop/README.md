@@ -1,8 +1,14 @@
-# Почему вебхук вернул 404 и что произойдёт при повторе
+# Вебхук вернул 404. Как найти ошибку и обработать повтор на Python
 
 Заказ №1042 ждёт отправки. Отправим магазину четыре запроса и проверим, сколько извещений он поставит в очередь. Магазин учебный, письма и сообщения он никому не отправляет.
 
-[Видео, 2:37](https://youtu.be/cx7kVLI93mg) · [Инструкция с кадрами и ZIP](https://xtunnel.ru/blog/webhook-localhost?utm_source=github&utm_medium=referral&utm_campaign=external_01&utm_content=hooks01#workshop)
+[Обработчик и очередь](shop.py) · [Первое событие](pickup.json) · [Доставка](delivered.json) · [Тесты](test_shop.py)
+
+[Пошаговая инструкция с кадрами](https://xtunnel.ru/blog/webhook-localhost?utm_source=github&utm_medium=referral&utm_campaign=external_01&utm_content=hooks01#workshop) · [YouTube](https://youtu.be/cx7kVLI93mg) · [RUTUBE](https://rutube.ru/video/62597cbdb5e4a4bf6105dcf558b07b78/) · [VK Видео](https://vkvideo.ru/video-226842394_456239017)
+
+[xTunnel](https://xtunnel.ru/?utm_source=github&utm_medium=referral&utm_campaign=external_01&utm_content=hooks01) выдаёт публичный HTTPS-адрес для локального обработчика. В этом примере отправить событие с другого компьютера можно на порт 3000, а карточку заказа оставить на своём компьютере.
+
+[Как получить файлы](../README.md#local) · Рабочая папка `webhook-shop/`
 
 ## Запуск на одном компьютере
 
