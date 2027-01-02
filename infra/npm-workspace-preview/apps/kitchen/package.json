@@ -1,0 +1,8 @@
+{
+  "name": "kitchen",
+  "private": true,
+  "demoPort": 19656,
+  "scripts": {
+    "preview": "node ../../preview.mjs"
+  }
+}

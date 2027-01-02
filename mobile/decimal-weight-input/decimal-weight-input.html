@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вес на развес · Практикум</title>
+<style>
+* {box-sizing:border-box}
+body {font:17px/1.5 system-ui,sans-serif;color:#142f3e;background:#f4f7fa;margin:auto;padding:16px;max-width:45rem}
+h1 {font-size:1.55rem;line-height:1.2}
+small {font-weight:600;color:#426077}
+input,button,select {font:inherit;max-width:100%;padding:10px;border:1px solid #53697c;background:white;color:inherit;border-radius:8px}
+button {background:#125453;color:white;cursor:pointer;margin:4px 0}
+button:disabled {background:#c9d1da;color:#42505a}
+label {display:block;margin:10px 0}
+input[type=checkbox] {width:22px;height:22px;vertical-align:middle}
+output {display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#dcebf6;border-radius:8px;margin:16px 0}
+output:empty {display:none}
+a {color:#035d65}
+</style>
+<body>
+<small>Практикум · 030 / Учебные данные</small>
+<h1>Вес на развес</h1>
+<label>Вес, кг <input id="kg" type="text" inputmode="decimal" autocomplete="off"></label>
+<output id="report" aria-live="polite"></output>
+<script>
+'use strict'
+const get = id => document.getElementById(id)
+const show = text => get('report').textContent = text
+function grams(raw) {
+  const match = /^([0-9]{1,3})(?:[.,]([0-9]{1,3}))?$/.exec(raw.trim())
+  if (!match) return null
+  const fraction = (match[2] || '').padEnd(3, '0')
+  const n = Number(match[1]) * 1000 + Number(fraction)
+  return n > 0 ? n : null
+}
+function recalc() {
+  const raw = get('kg').value
+  const weight = grams(raw)
+  show('parseFloat · ' + parseFloat(raw) +
+    '\nИтог · ' + (weight === null ? 'Проверьте вес' : weight + ' г'))
+}
+get('kg').oninput = recalc
+recalc()
+</script>
+</body></html>

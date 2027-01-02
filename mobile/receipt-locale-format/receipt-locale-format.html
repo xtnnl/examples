@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сводка корзины · Практикум</title>
+<style>
+* {box-sizing:border-box}
+body {font:17px/1.5 system-ui,sans-serif;color:#142f3e;background:#f4f7fa;margin:auto;padding:16px;max-width:45rem}
+h1 {font-size:1.55rem;line-height:1.2}
+small {font-weight:600;color:#426077}
+input,button,select {font:inherit;max-width:100%;padding:10px;border:1px solid #53697c;background:white;color:inherit;border-radius:8px}
+button {background:#125453;color:white;cursor:pointer;margin:4px 0}
+button:disabled {background:#c9d1da;color:#42505a}
+label {display:block;margin:10px 0}
+input[type=checkbox] {width:22px;height:22px;vertical-align:middle}
+output {display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#dcebf6;border-radius:8px;margin:16px 0}
+output:empty {display:none}
+a {color:#035d65}
+</style>
+<body>
+<small>Практикум · 045 / Учебные данные</small>
+<h1>Сводка корзины</h1>
+<label>Формат
+<select id="locale">
+<option value="">Как в браузере</option>
+<option value="ru-RU">Русский</option>
+<option value="en-US">Английский (США)</option>
+</select></label>
+<strong id="total"></strong>
+<output id="report" aria-live="polite"></output>
+<script>
+'use strict'
+const get = id => document.getElementById(id)
+const show = text => get('report').textContent = text
+function draw() {
+  const choice = get('locale').value
+  const value = 12345.50
+  const fmt = new Intl.NumberFormat(choice || undefined, {
+    style: 'currency', currency: 'RUB',
+    minimumFractionDigits: 2, maximumFractionDigits: 2
+  })
+  const parts = fmt.formatToParts(value)
+  const part = key => parts.find(item => item.type === key)?.value
+  const group = part('group')
+  const code = group ? 'U+' + group.codePointAt(0).toString(16).toUpperCase().padStart(4,'0') : 'нет'
+  get('total').textContent = fmt.format(value)
+  show('Исходно · 12345.50 RUB\nФормат · ' + fmt.resolvedOptions().locale +
+    '\nГруппа · ' + code + '\nРазделитель · ' + part('decimal') + '\nДробь · ' + part('fraction'))
+}
+get('locale').onchange = draw
+draw()
+</script>
+</body></html>

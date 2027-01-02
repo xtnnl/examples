@@ -1,0 +1,8 @@
+{
+  "name": "cashier",
+  "private": true,
+  "demoPort": 19556,
+  "scripts": {
+    "preview": "node ../../preview.mjs"
+  }
+}

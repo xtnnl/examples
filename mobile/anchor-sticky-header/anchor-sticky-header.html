@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Условия возврата · Практикум</title>
+<style>
+* {box-sizing:border-box}
+body {font:17px/1.5 system-ui,sans-serif;color:#142f3e;background:#f4f7fa;margin:auto;padding:16px;max-width:45rem}
+h1 {font-size:1.55rem;line-height:1.2}
+small {font-weight:600;color:#426077}
+input,button,select {font:inherit;max-width:100%;padding:10px;border:1px solid #53697c;background:white;color:inherit;border-radius:8px}
+button {background:#125453;color:white;cursor:pointer;margin:4px 0}
+button:disabled {background:#c9d1da;color:#42505a}
+label {display:block;margin:10px 0}
+input[type=checkbox] {width:22px;height:22px;vertical-align:middle}
+output {display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#dcebf6;border-radius:8px;margin:16px 0}
+output:empty {display:none}
+a {color:#035d65}
+</style>
+<style>
+#bar {position:sticky;top:0;background:#173f4a;color:white;padding:10px;z-index:1}
+#bar a {color:white}
+#bar label {margin:2px}
+#return {background:#ffe5bd;margin:0}
+.adjust #return {scroll-margin-top:calc(var(--bar) + 12px)}
+</style>
+<body>
+<small>Практикум · 036 / Учебные данные</small>
+<h1>Условия возврата</h1>
+
+<div id="bar">
+<a href="#return">К возврату</a> · <span id="gap"></span>
+<label><input id="space" type="checkbox"> Отступ</label>
+<label><input id="more" type="checkbox"> Доп. строка</label>
+<div id="extra" hidden>Самовывоз каждый день</div>
+</div>
+<div style="height:105vh">Условия заказа</div>
+<h2 id="return">Возврат</h2>
+<p style="height:130vh">Приготовьте номер заказа.</p>
+<output id="report" aria-live="polite"></output>
+<script>
+'use strict'
+const get = id => document.getElementById(id)
+const show = text => get('report').textContent = text
+const bar = get('bar')
+function measure() {
+  const d = get('return').getBoundingClientRect().top - bar.getBoundingClientRect().bottom
+  get('gap').textContent = Math.round(d) + ' px'
+}
+function refresh() {
+  document.body.style.setProperty('--bar', bar.offsetHeight + 'px')
+  measure()
+}
+get('more').onchange = e => { get('extra').hidden = !e.target.checked; refresh() }
+get('space').onchange = e => document.body.classList.toggle('adjust', e.target.checked)
+new ResizeObserver(refresh).observe(bar)
+addEventListener('scroll', measure)
+refresh()
+</script>
+</body></html>

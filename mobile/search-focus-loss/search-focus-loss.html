@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поиск по меню · Практикум</title>
+<style>
+* {box-sizing:border-box}
+body {font:17px/1.5 system-ui,sans-serif;color:#142f3e;background:#f4f7fa;margin:auto;padding:16px;max-width:45rem}
+h1 {font-size:1.55rem;line-height:1.2}
+small {font-weight:600;color:#426077}
+input,button,select {font:inherit;max-width:100%;padding:10px;border:1px solid #53697c;background:white;color:inherit;border-radius:8px}
+button {background:#125453;color:white;cursor:pointer;margin:4px 0}
+button:disabled {background:#c9d1da;color:#42505a}
+label {display:block;margin:10px 0}
+input[type=checkbox] {width:22px;height:22px;vertical-align:middle}
+output {display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#dcebf6;border-radius:8px;margin:16px 0}
+output:empty {display:none}
+a {color:#035d65}
+</style>
+<body>
+<small>Практикум · 043 / Учебные данные</small>
+<h1>Поиск по меню</h1>
+<label><input id="stable" type="checkbox"> Оставить поле</label>
+<section id="menu">
+<label>Поиск <input id="query" autocomplete="off"></label>
+<ul id="results"></ul>
+</section>
+<output id="report" aria-live="polite"></output>
+<script>
+'use strict'
+const get = id => document.getElementById(id)
+const show = text => get('report').textContent = text
+function render(value) {
+  const names = ['Сок', 'Суп', 'Чай'].filter(s => s.toLowerCase().includes(value.toLowerCase()))
+  get('results').replaceChildren(...names.map(name => {
+    const li = document.createElement('li')
+    li.textContent = name
+    return li
+  }))
+}
+get('menu').oninput = e => {
+  const old = e.target
+  if (!get('stable').checked) {
+    const copy = old.cloneNode(true)
+    copy.value = old.value
+    old.replaceWith(copy)
+  }
+  render(old.value)
+  show('Старое поле · ' + (old.isConnected ? 'в документе' : 'удалено') +
+    '\nФокус · ' + (document.activeElement === old ? 'здесь' : 'ушёл'))
+}
+render('')
+</script>
+</body></html>

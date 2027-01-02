@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Избранное в двух вкладках · Практикум</title>
+<style>
+* {box-sizing:border-box}
+body {font:17px/1.5 system-ui,sans-serif;color:#142f3e;background:#f4f7fa;margin:auto;padding:16px;max-width:45rem}
+h1 {font-size:1.55rem;line-height:1.2}
+small {font-weight:600;color:#426077}
+input,button,select {font:inherit;max-width:100%;padding:10px;border:1px solid #53697c;background:white;color:inherit;border-radius:8px}
+button {background:#125453;color:white;cursor:pointer;margin:4px 0}
+button:disabled {background:#c9d1da;color:#42505a}
+label {display:block;margin:10px 0}
+input[type=checkbox] {width:22px;height:22px;vertical-align:middle}
+output {display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#dcebf6;border-radius:8px;margin:16px 0}
+output:empty {display:none}
+a {color:#035d65}
+</style>
+<body>
+<small>Практикум · 046 / Учебные данные</small>
+<h1>Избранное в двух вкладках</h1>
+<p>Настольная лампа L7</p>
+<button id="add">В избранное</button>
+<button id="remove">Убрать</button>
+<output id="report" aria-live="polite"></output>
+<script>
+'use strict'
+const get = id => document.getElementById(id)
+const show = text => get('report').textContent = text
+const key = 'demo-favorite-L7-v2'
+function read(reason) {
+  try {
+    show((localStorage.getItem(key) === '1' ? 'Есть' : 'Нет') + '\nИсточник · ' + reason)
+  } catch { show('Хранилище недоступно') }
+}
+function write(on) {
+  try {
+    if (on) localStorage.setItem(key, '1')
+    else localStorage.removeItem(key)
+    read('эта вкладка')
+  } catch { show('Запись недоступна') }
+}
+addEventListener('storage', event => {
+  if (event.key === key || event.key === null) read('соседняя вкладка')
+})
+get('add').onclick = () => write(true)
+get('remove').onclick = () => write(false)
+addEventListener('pageshow',() => read('открытие'))
+read('открытие')
+</script>
+</body></html>

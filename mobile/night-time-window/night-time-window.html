@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Выдача с 22 до 2 · Практикум</title>
+<style>
+* {box-sizing:border-box}
+body {font:17px/1.5 system-ui,sans-serif;color:#142f3e;background:#f4f7fa;margin:auto;padding:16px;max-width:45rem}
+h1 {font-size:1.55rem;line-height:1.2}
+small {font-weight:600;color:#426077}
+input,button,select {font:inherit;max-width:100%;padding:10px;border:1px solid #53697c;background:white;color:inherit;border-radius:8px}
+button {background:#125453;color:white;cursor:pointer;margin:4px 0}
+button:disabled {background:#c9d1da;color:#42505a}
+label {display:block;margin:10px 0}
+input[type=checkbox] {width:22px;height:22px;vertical-align:middle}
+output {display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#dcebf6;border-radius:8px;margin:16px 0}
+output:empty {display:none}
+a {color:#035d65}
+</style>
+<body>
+<small>Практикум · 031 / Учебные данные</small>
+<h1>Выдача с 22 до 2</h1>
+<label>Время выдачи
+  <input id="slot" type="time" required min="22:00" max="02:00" step="900" value="00:15">
+</label>
+<output id="report" aria-live="polite"></output>
+<script>
+'use strict'
+const get = id => document.getElementById(id)
+const show = text => get('report').textContent = text
+const field = get('slot')
+function check() {
+  const t = field.value
+  if (!t) return show('Выберите время')
+  const linear = t >= '22:00' && t <= '02:00'
+  const night = (t >= '22:00' || t <= '02:00')
+    && /^[0-9]{2}:(00|15|30|45)$/.test(t)
+  const yes = b => b ? 'да' : 'нет'
+  show('Поле · ' + t + '\nОбычное сравнение · ' + yes(linear) +
+    '\nНочное правило · ' + yes(night) + '\nБраузер · ' + yes(field.validity.valid))
+}
+field.oninput = check
+check()
+</script>
+</body></html>

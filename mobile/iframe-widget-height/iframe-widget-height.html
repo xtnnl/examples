@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отзыв в виджете · Практикум</title>
+<style>
+* {box-sizing:border-box}
+body {font:17px/1.5 system-ui,sans-serif;color:#142f3e;background:#f4f7fa;margin:auto;padding:16px;max-width:45rem}
+h1 {font-size:1.55rem;line-height:1.2}
+small {font-weight:600;color:#426077}
+input,button,select {font:inherit;max-width:100%;padding:10px;border:1px solid #53697c;background:white;color:inherit;border-radius:8px}
+button {background:#125453;color:white;cursor:pointer;margin:4px 0}
+button:disabled {background:#c9d1da;color:#42505a}
+label {display:block;margin:10px 0}
+input[type=checkbox] {width:22px;height:22px;vertical-align:middle}
+output {display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#dcebf6;border-radius:8px;margin:16px 0}
+output:empty {display:none}
+a {color:#035d65}
+</style>
+<body>
+<small>Практикум · 048 / Учебные данные</small>
+<h1>Отзыв в виджете</h1>
+<label><input id="auto" type="checkbox"> По содержимому</label>
+<iframe id="frame" title="Учебный отзыв" style="border:0;width:100%;height:90px;background:white"></iframe>
+<output id="report" aria-live="polite"></output>
+<script>
+'use strict'
+const get = id => document.getElementById(id)
+const show = text => get('report').textContent = text
+const frame = get('frame')
+let observer
+frame.onload = () => {
+  observer?.disconnect()
+  if (!frame.contentDocument) return show('Нет доступа к документу')
+  const box = frame.contentDocument.getElementById('box')
+  function resize() {
+    const need = Math.ceil(box.getBoundingClientRect().height)
+    const height = get('auto').checked ? need : 90
+    frame.style.height = height + 'px'
+    show('Нужно · ' + need + '\nРамка · ' + height)
+  }
+  observer = new ResizeObserver(resize)
+  observer.observe(box)
+  get('auto').onchange = resize
+  resize()
+}
+frame.srcdoc = [
+  '<!doctype html><html lang="ru"><meta charset="utf-8">',
+  '<style>body{margin:0;font:18px/1.5 system-ui}#box{padding:10px}summary{cursor:pointer}</style>',
+  '<div id="box">Отзыв о лампе<details><summary>Подробнее</summary>',
+  'Мягкий свет. Кронштейн регулируется. На столе остаётся место для большой книги. ',
+  'Провод удобно вывести к заднему краю стола. Крепление подошло.</details></div>'
+].join('')
+</script>
+</body></html>

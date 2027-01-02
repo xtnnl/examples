@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заявка на примерку · Практикум</title>
+<style>
+* {box-sizing:border-box}
+body {font:17px/1.5 system-ui,sans-serif;color:#142f3e;background:#f4f7fa;margin:auto;padding:16px;max-width:45rem}
+h1 {font-size:1.55rem;line-height:1.2}
+small {font-weight:600;color:#426077}
+input,button,select {font:inherit;max-width:100%;padding:10px;border:1px solid #53697c;background:white;color:inherit;border-radius:8px}
+button {background:#125453;color:white;cursor:pointer;margin:4px 0}
+button:disabled {background:#c9d1da;color:#42505a}
+label {display:block;margin:10px 0}
+input[type=checkbox] {width:22px;height:22px;vertical-align:middle}
+output {display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#dcebf6;border-radius:8px;margin:16px 0}
+output:empty {display:none}
+a {color:#035d65}
+</style>
+<body>
+<small>Практикум · 035 / Учебные данные</small>
+<h1>Заявка на примерку</h1>
+<form id="wizard">
+<section id="first">
+<label>Размер <input id="size" required></label>
+<button type="button" id="more">Дальше</button>
+</section>
+<section id="second" hidden>
+<label>Количество <input id="qty" type="number" value="1" min="1" required></label>
+<button>Подтвердить</button>
+</section>
+</form>
+<label><input id="fix" type="checkbox"> Раскрыть ошибку</label>
+<output id="report" aria-live="polite"></output>
+<script>
+'use strict'
+const get = id => document.getElementById(id)
+const show = text => get('report').textContent = text
+const form = get('wizard')
+let sends = 0
+function step(first) {
+  get('first').hidden = !first
+  get('second').hidden = first
+}
+get('more').onclick = () => step(false)
+form.addEventListener('invalid', event => {
+  const field = event.target
+  if (get('fix').checked) {
+    event.preventDefault()
+    step(field.id === 'size')
+    field.focus()
+  }
+  show('Ошибка · ' + field.id + '\nОтправок · ' + sends)
+}, true)
+form.onsubmit = event => {
+  event.preventDefault()
+  show('Отправок · ' + (++sends))
+}
+show('Отправок · 0')
+</script>
+</body></html>

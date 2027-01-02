@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Удержание места · Практикум</title>
+<style>
+* {box-sizing:border-box}
+body {font:17px/1.5 system-ui,sans-serif;color:#142f3e;background:#f4f7fa;margin:auto;padding:16px;max-width:45rem}
+h1 {font-size:1.55rem;line-height:1.2}
+small {font-weight:600;color:#426077}
+input,button,select {font:inherit;max-width:100%;padding:10px;border:1px solid #53697c;background:white;color:inherit;border-radius:8px}
+button {background:#125453;color:white;cursor:pointer;margin:4px 0}
+button:disabled {background:#c9d1da;color:#42505a}
+label {display:block;margin:10px 0}
+input[type=checkbox] {width:22px;height:22px;vertical-align:middle}
+output {display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#dcebf6;border-radius:8px;margin:16px 0}
+output:empty {display:none}
+a {color:#035d65}
+</style>
+<body>
+<small>Практикум · 047 / Учебные данные</small>
+<h1>Удержание места</h1>
+<button id="start">Старт</button>
+<button id="pause" disabled>Пауза экрана</button>
+<output id="report" aria-live="polite"></output>
+<script>
+'use strict'
+const get = id => document.getElementById(id)
+const show = text => get('report').textContent = text
+let deadline = 0, ticks = 30, interval, paused = false
+function paint() {
+  const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000))
+  show('По вызовам · ' + ticks + '\nПо сроку · ' + left +
+    (left ? '' : '\nВремя вышло'))
+  if (!left) {
+    clearInterval(interval)
+    get('pause').disabled = true
+  }
+}
+function run() {
+  clearInterval(interval)
+  interval = setInterval(() => { ticks = Math.max(0, ticks - 1); paint() },1000)
+  paint()
+}
+get('start').onclick = () => {
+  deadline = Date.now() + 30000
+  ticks = 30
+  paused = false
+  get('pause').disabled = false
+  get('pause').textContent = 'Пауза экрана'
+  run()
+}
+get('pause').onclick = () => {
+  paused = !paused
+  get('pause').textContent = paused ? 'Продолжить' : 'Пауза экрана'
+  if (paused) clearInterval(interval)
+  else run()
+}
+document.addEventListener('visibilitychange',() => {
+  if (deadline && !paused && !document.hidden) paint()
+})
+show('Место не бронируется')
+</script>
+</body></html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Короткая лента · Практикум</title>
+<style>
+* {box-sizing:border-box}
+body {font:17px/1.5 system-ui,sans-serif;color:#142f3e;background:#f4f7fa;margin:auto;padding:16px;max-width:45rem}
+h1 {font-size:1.55rem;line-height:1.2}
+small {font-weight:600;color:#426077}
+input,button,select {font:inherit;max-width:100%;padding:10px;border:1px solid #53697c;background:white;color:inherit;border-radius:8px}
+button {background:#125453;color:white;cursor:pointer;margin:4px 0}
+button:disabled {background:#c9d1da;color:#42505a}
+label {display:block;margin:10px 0}
+input[type=checkbox] {width:22px;height:22px;vertical-align:middle}
+output {display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#dcebf6;border-radius:8px;margin:16px 0}
+output:empty {display:none}
+a {color:#035d65}
+</style>
+<style>
+#feed {height:216px;overflow:auto;background:white}
+#rows div {height:48px;padding:8px;border-bottom:1px solid #b1c6c7}
+#tail {height:4px;background:#1f8479}
+</style>
+<body>
+<small>Практикум · 042 / Учебные данные</small>
+<h1>Короткая лента</h1>
+
+<div id="feed"><div id="rows"></div><div id="tail"></div></div>
+<label><input id="fill" type="checkbox"> Заполнить список</label>
+<button id="add">Ещё</button>
+<output id="report" aria-live="polite"></output>
+<script>
+'use strict'
+const get = id => document.getElementById(id)
+const show = text => get('report').textContent = text
+const feed = get('feed'), tail = get('tail')
+let n = 0
+function appendOne() {
+  const row = document.createElement('div')
+  row.textContent = 'Модель ' + (++n)
+  get('rows').append(row)
+  get('add').disabled = n === 9
+  show(n + ' из 9')
+}
+function fill() {
+  while (n < 9 && feed.scrollHeight <= feed.clientHeight) appendOne()
+}
+function more() {
+  if (n === 9) return
+  appendOne()
+  if (get('fill').checked) fill()
+}
+get('add').onclick = more
+get('fill').onchange = e => { if (e.target.checked) fill() }
+new IntersectionObserver(entries => {
+  if (entries.some(item => item.isIntersecting)) more()
+}, {root:feed}).observe(tail)
+</script>
+</body></html>

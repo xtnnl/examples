@@ -1,0 +1,22 @@
+{
+  "profiles": {
+    "Bench": {
+      "commandName": "Project",
+      "applicationUrl": "http://127.0.0.1:19658",
+      "launchBrowser": false,
+      "environmentVariables": {
+        "DEMO_LABEL": "Bench",
+        "ASPNETCORE_ENVIRONMENT": "Production"
+      }
+    },
+    "Review": {
+      "commandName": "Project",
+      "applicationUrl": "http://127.0.0.1:19558",
+      "launchBrowser": false,
+      "environmentVariables": {
+        "DEMO_LABEL": "Review",
+        "ASPNETCORE_ENVIRONMENT": "Production"
+      }
+    }
+  }
+}

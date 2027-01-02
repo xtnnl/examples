@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сравнение моделей · Практикум</title>
+<style>
+* {box-sizing:border-box}
+body {font:17px/1.5 system-ui,sans-serif;color:#142f3e;background:#f4f7fa;margin:auto;padding:16px;max-width:45rem}
+h1 {font-size:1.55rem;line-height:1.2}
+small {font-weight:600;color:#426077}
+input,button,select {font:inherit;max-width:100%;padding:10px;border:1px solid #53697c;background:white;color:inherit;border-radius:8px}
+button {background:#125453;color:white;cursor:pointer;margin:4px 0}
+button:disabled {background:#c9d1da;color:#42505a}
+label {display:block;margin:10px 0}
+input[type=checkbox] {width:22px;height:22px;vertical-align:middle}
+output {display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#dcebf6;border-radius:8px;margin:16px 0}
+output:empty {display:none}
+a {color:#035d65}
+</style>
+<style>
+table {border-spacing:0;width:900px;table-layout:fixed}
+th,td {padding:12px 8px;text-align:left;border-bottom:1px solid #c1cbd2}
+th:first-child {width:112px}
+#sheet {overflow-x:auto}
+#sheet.pin th:first-child {
+  position:sticky;
+  left:0;
+  background:#dcebf6;
+}
+</style>
+<body>
+<small>Практикум · 041 / Учебные данные</small>
+<h1>Сравнение моделей</h1>
+
+<label><input id="pin" type="checkbox"> Закрепить подписи</label>
+<div id="sheet" tabindex="0">
+<table>
+<thead><tr><th>Модель</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead>
+<tbody>
+<tr><th id="mass" scope="row">Вес, кг</th><td>12</td><td>14</td><td>15</td><td>18</td></tr>
+<tr><th scope="row">Запас хода, км</th><td>28</td><td>25</td><td>33</td><td>42</td></tr>
+</tbody>
+</table>
+</div>
+<output id="report" aria-live="polite"></output>
+<script>
+'use strict'
+const get = id => document.getElementById(id)
+const show = text => get('report').textContent = text
+const sheet = get('sheet')
+function draw() {
+  const x = get('mass').getBoundingClientRect().left - sheet.getBoundingClientRect().left
+  show('Край подписи · ' + Math.round(x) + ' px')
+}
+sheet.onscroll = draw
+get('pin').onchange = e => { sheet.classList.toggle('pin', e.target.checked); draw() }
+draw()
+</script>
+</body></html>

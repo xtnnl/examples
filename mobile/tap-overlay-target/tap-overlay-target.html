@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кнопка «В корзину» · Практикум</title>
+<style>
+* {box-sizing:border-box}
+body {font:17px/1.5 system-ui,sans-serif;color:#142f3e;background:#f4f7fa;margin:auto;padding:16px;max-width:45rem}
+h1 {font-size:1.55rem;line-height:1.2}
+small {font-weight:600;color:#426077}
+input,button,select {font:inherit;max-width:100%;padding:10px;border:1px solid #53697c;background:white;color:inherit;border-radius:8px}
+button {background:#125453;color:white;cursor:pointer;margin:4px 0}
+button:disabled {background:#c9d1da;color:#42505a}
+label {display:block;margin:10px 0}
+input[type=checkbox] {width:22px;height:22px;vertical-align:middle}
+output {display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#dcebf6;border-radius:8px;margin:16px 0}
+output:empty {display:none}
+a {color:#035d65}
+</style>
+<style>
+#tile {position:relative}
+#buy {width:100%;margin:0}
+#ribbon {position:absolute;inset:0 0 0 35%;opacity:0;background:orange}
+#ribbon.seen {opacity:.55}
+#ribbon.pass {pointer-events:none}
+</style>
+<body>
+<small>Практикум · 039 / Учебные данные</small>
+<h1>Кнопка «В корзину»</h1>
+
+<div id="tile"><button id="buy">В корзину</button><div id="ribbon" aria-hidden="true"></div></div>
+<label><input id="seen" type="checkbox"> Подсветить слой</label>
+<label><input id="pass" type="checkbox"> Пропускать касания</label>
+<output id="report" aria-live="polite"></output>
+<script>
+'use strict'
+const get = id => document.getElementById(id)
+const show = text => get('report').textContent = text
+let count = 0, target = '—'
+function paint() {
+  const r = get('buy').getBoundingClientRect()
+  const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+  show('Центр · ' + (top?.id || '—') + '\nПоследнее касание · ' + target + '\nВ корзине · ' + count)
+}
+get('tile').onclick = e => {
+  target = e.target.id
+  if (target === 'buy') count++
+  paint()
+}
+document.onchange = e => {
+  get('ribbon').classList.toggle(e.target.id, e.target.checked)
+  paint()
+}
+paint()
+</script>
+</body></html>

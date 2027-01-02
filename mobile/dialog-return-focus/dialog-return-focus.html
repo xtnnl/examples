@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пункт выдачи · Практикум</title>
+<style>
+* {box-sizing:border-box}
+body {font:17px/1.5 system-ui,sans-serif;color:#142f3e;background:#f4f7fa;margin:auto;padding:16px;max-width:45rem}
+h1 {font-size:1.55rem;line-height:1.2}
+small {font-weight:600;color:#426077}
+input,button,select {font:inherit;max-width:100%;padding:10px;border:1px solid #53697c;background:white;color:inherit;border-radius:8px}
+button {background:#125453;color:white;cursor:pointer;margin:4px 0}
+button:disabled {background:#c9d1da;color:#42505a}
+label {display:block;margin:10px 0}
+input[type=checkbox] {width:22px;height:22px;vertical-align:middle}
+output {display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#dcebf6;border-radius:8px;margin:16px 0}
+output:empty {display:none}
+a {color:#035d65}
+</style>
+<body>
+<small>Практикум · 038 / Учебные данные</small>
+<h1>Пункт выдачи</h1>
+<div id="actions">
+<button id="cart">Из корзины</button>
+<p>Заказ · 2 места</p>
+<button id="summary">Из итога</button>
+</div>
+<label><input id="replace" type="checkbox"> Заменить кнопку при выборе</label>
+<dialog id="point" aria-labelledby="heading">
+<h2 id="heading">Пункт Север</h2>
+<button id="cancel" autofocus>Отмена</button>
+<button id="take">Выбрать</button>
+</dialog>
+<output id="report" aria-live="polite"></output>
+<script>
+'use strict'
+const get = id => document.getElementById(id)
+const show = text => get('report').textContent = text
+const modal = get('point')
+let caller
+get('actions').onclick = e => {
+  if (!e.target.matches('button')) return
+  caller = e.target.id
+  modal.showModal()
+}
+get('take').onclick = () => {
+  if (get('replace').checked) get(caller).replaceWith(get(caller).cloneNode(true))
+  modal.close('Север')
+}
+get('cancel').onclick = () => modal.close('Отмена')
+modal.onclose = () => {
+  const before = document.activeElement.id || 'без id'
+  get(caller)?.focus()
+  show('До правки · ' + before + '\nПосле · ' + (document.activeElement.id || 'без id'))
+}
+show('Откройте выбор пункта')
+</script>
+</body></html>

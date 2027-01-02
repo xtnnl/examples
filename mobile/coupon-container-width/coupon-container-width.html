@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Купон в боковой колонке · Практикум</title>
+<style>
+* {box-sizing:border-box}
+body {font:17px/1.5 system-ui,sans-serif;color:#142f3e;background:#f4f7fa;margin:auto;padding:16px;max-width:45rem}
+h1 {font-size:1.55rem;line-height:1.2}
+small {font-weight:600;color:#426077}
+input,button,select {font:inherit;max-width:100%;padding:10px;border:1px solid #53697c;background:white;color:inherit;border-radius:8px}
+button {background:#125453;color:white;cursor:pointer;margin:4px 0}
+button:disabled {background:#c9d1da;color:#42505a}
+label {display:block;margin:10px 0}
+input[type=checkbox] {width:22px;height:22px;vertical-align:middle}
+output {display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#dcebf6;border-radius:8px;margin:16px 0}
+output:empty {display:none}
+a {color:#035d65}
+</style>
+<style>
+#slot {background:white;width:100%}
+#slot.side {max-width:260px}
+#coupon {display:grid;grid-template-columns:1fr;padding:12px;gap:8px;align-items:center}
+@media(min-width:420px) {
+  #slot:not(.local) #coupon {grid-template-columns:minmax(210px,1fr) 150px}
+}
+#slot.local {container-type:inline-size}
+@container (min-width:420px) {
+  #slot.local #coupon {grid-template-columns:minmax(210px,1fr) 150px}
+}
+</style>
+<body>
+<small>Практикум · 049 / Учебные данные</small>
+<h1>Купон в боковой колонке</h1>
+
+<label><input id="side" type="checkbox" checked> Боковая колонка</label>
+<label><input id="local" type="checkbox"> Измерять контейнер</label>
+<div id="slot" class="side"><div id="coupon"><span>Скидка на доставку</span><button id="apply">Применить</button></div></div>
+<output id="report" aria-live="polite"></output>
+<script>
+'use strict'
+const get = id => document.getElementById(id)
+const show = text => get('report').textContent = text
+function measure() {
+  const slot = get('slot'), el = get('coupon')
+  show('Окно · ' + innerWidth + '\nОбласть · ' + slot.clientWidth +
+    '\nЗа краем · ' + (el.scrollWidth - el.clientWidth) + ' px')
+}
+document.onchange = event => {
+  get('slot').classList.toggle(event.target.id,event.target.checked)
+  measure()
+}
+get('apply').onclick = event => { event.target.textContent = 'Готово' }
+new ResizeObserver(measure).observe(get('slot'))
+addEventListener('resize',measure)
+measure()
+</script>
+</body></html>

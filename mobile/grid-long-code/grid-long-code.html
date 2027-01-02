@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карточка запчасти · Практикум</title>
+<style>
+* {box-sizing:border-box}
+body {font:17px/1.5 system-ui,sans-serif;color:#142f3e;background:#f4f7fa;margin:auto;padding:16px;max-width:45rem}
+h1 {font-size:1.55rem;line-height:1.2}
+small {font-weight:600;color:#426077}
+input,button,select {font:inherit;max-width:100%;padding:10px;border:1px solid #53697c;background:white;color:inherit;border-radius:8px}
+button {background:#125453;color:white;cursor:pointer;margin:4px 0}
+button:disabled {background:#c9d1da;color:#42505a}
+label {display:block;margin:10px 0}
+input[type=checkbox] {width:22px;height:22px;vertical-align:middle}
+output {display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#dcebf6;border-radius:8px;margin:16px 0}
+output:empty {display:none}
+a {color:#035d65}
+</style>
+<style>
+#part {display:grid;grid-template-columns:1fr 90px;gap:8px;outline:1px solid #53697c}
+#code {font:18px/1.6 monospace;background:#d9e8e7}
+#cost {background:#ffdfaf}
+#part.narrow {grid-template-columns:minmax(0,1fr) 90px}
+#part.wrap #code {overflow-wrap:anywhere}
+</style>
+<body>
+<small>Практикум · 037 / Учебные данные</small>
+<h1>Карточка запчасти</h1>
+
+<label><input id="narrow" type="checkbox"> Сжать колонку</label>
+<label><input id="wrap" type="checkbox"> Перенос</label>
+<div id="part"><span id="code"></span><strong id="cost">790 ₽</strong></div>
+<output id="report" aria-live="polite"></output>
+<script>
+'use strict'
+const get = id => document.getElementById(id)
+const show = text => get('report').textContent = text
+get('code').textContent = 'PN' + '374981'.repeat(14) + 'Z'
+function draw() {
+  for (const id of ['narrow','wrap']) get('part').classList.toggle(id, get(id).checked)
+  const doc = document.documentElement
+  show('Колонка · ' + get('code').clientWidth + ' px\nЛишняя ширина · ' +
+    (doc.scrollWidth - doc.clientWidth) + ' px')
+}
+document.onchange = draw
+addEventListener('resize',draw)
+draw()
+</script>
+</body></html>
